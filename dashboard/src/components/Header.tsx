@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { DashboardStats } from "@/lib/stats";
 import { usePrint } from "@/lib/print";
+import { useTheme } from "@/lib/theme";
 
 const MONTHS = [
   "janvier", "février", "mars", "avril", "mai", "juin",
@@ -17,6 +19,7 @@ function fmt(iso: string): string {
 export function Header({ stats }: { stats: DashboardStats }) {
   const { start, end, days } = stats.dateRange;
   const { printReport } = usePrint();
+  const { theme, toggle } = useTheme();
 
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -25,19 +28,38 @@ export function Header({ stats }: { stats: DashboardStats }) {
     <header className="px-6 pt-6 no-print lg:px-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         {/* Title lockup */}
-        <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[21px] font-bold leading-tight tracking-tight text-text sm:text-[26px] lg:text-[30px]">
-            Supervision <span className="mark text-[color:var(--brand-ink)]">Sécurité</span> Réseau
-            <ShieldGlyph />
-          </h1>
-          <p className="mt-1 text-[12.5px] text-muted sm:text-[13px]">
-            Visibilité temps réel sur les accès, les risques et l’activité du réseau · AREF Souss-Massa
-          </p>
+        <div className="flex min-w-0 items-start gap-3">
+          {/* Emblem — only shown on mobile, where the sidebar is hidden */}
+          <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-[var(--shadow-sm)] sm:hidden">
+            <Image src="/aref-emblem.png" alt="AREF" width={36} height={30} className="h-auto w-7 object-contain" priority />
+          </div>
+          <div className="min-w-0">
+            <h1 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[21px] font-bold leading-tight tracking-tight text-text sm:text-[26px] lg:text-[30px]">
+              Supervision <span className="mark text-[color:var(--brand-ink)]">Sécurité</span> Réseau
+              <ShieldGlyph />
+            </h1>
+            <p className="mt-1 text-[12.5px] text-muted sm:text-[13px]">
+              Visibilité temps réel sur les accès, les risques et l’activité du réseau · AREF Souss-Massa
+            </p>
+          </div>
         </div>
 
         {/* Right cluster */}
         <div className="flex items-center gap-2.5">
           <StatusPill />
+          {/* Theme toggle — only on mobile (it lives in the sidebar on ≥sm) */}
+          <div className="sm:hidden">
+            <IconButton label={theme === "dark" ? "Passer en clair" : "Passer en sombre"} onClick={toggle}>
+              {theme === "dark" ? (
+                <>
+                  <circle cx="12" cy="12" r="4.5" strokeWidth="1.7" />
+                  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" strokeWidth="1.7" strokeLinecap="round" />
+                </>
+              ) : (
+                <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" strokeWidth="1.7" strokeLinejoin="round" />
+              )}
+            </IconButton>
+          </div>
           <IconButton label="Rechercher" onClick={() => scrollTo("table")}>
             <circle cx="11" cy="11" r="7" strokeWidth="1.8" />
             <path d="m20 20-3.2-3.2" strokeWidth="1.8" strokeLinecap="round" />

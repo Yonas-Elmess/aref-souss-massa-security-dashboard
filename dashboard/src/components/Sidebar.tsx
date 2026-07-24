@@ -74,7 +74,7 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="no-print sticky top-0 z-40 flex h-screen w-[56px] shrink-0 flex-col items-center gap-1 bg-sidebar py-4 sm:w-[68px]">
+    <aside className="no-print sticky top-0 z-40 hidden h-screen w-[56px] shrink-0 flex-col items-center gap-1 bg-sidebar py-4 sm:flex sm:w-[68px]">
       {/* Emblem badge */}
       <div className="mb-3 grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-white shadow-sm">
         <Image src="/aref-emblem.png" alt="AREF" width={40} height={33} className="h-auto w-8 object-contain" priority />

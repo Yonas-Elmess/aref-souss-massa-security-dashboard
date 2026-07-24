@@ -48,12 +48,13 @@ const SITE_META: Record<PinId, { subnet: string; uplink: string }> = {
   AREF: { subnet: "192.168.100.0/24", uplink: "Concentrateur" },
 };
 
-// Label placement tuned so the coastal cluster stays legible.
-const LABEL: Record<PinId, { dx: number; dy: number; anchor: "start" | "end" }> = {
-  Agadir: { dx: -13, dy: -7, anchor: "end" },
-  Inezgane: { dx: -13, dy: 4, anchor: "end" },
-  AREF: { dx: 14, dy: 15, anchor: "start" },
-  Taroudant: { dx: 14, dy: 4, anchor: "start" },
+// Label placement: the three coastal sites are clustered, so the chips fan out
+// in four directions (up / left / down / right) to stay readable.
+const HTML_LABEL: Record<PinId, string> = {
+  Agadir: "translate(-102%, -135%)",
+  Inezgane: "translate(-105%, -40%)",
+  AREF: "translate(-45%, 55%)",
+  Taroudant: "translate(14%, -45%)",
 };
 
 const OCEAN = "color-mix(in srgb, var(--steel) 15%, var(--panel))";
@@ -99,8 +100,8 @@ export function RegionalMap({ events }: { events: NetworkEvent[] }) {
       }
     >
       <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-[1fr_290px]">
-        <div className="relative overflow-hidden rounded-xl border border-border">
-          <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" role="img" aria-label="Carte de la région Souss-Massa">
+        <div className="relative aspect-[72/43] w-full overflow-hidden rounded-xl border border-border">
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" role="img" aria-label="Carte de la région Souss-Massa">
             <defs>
               <filter id="pinGlow" x="-80%" y="-80%" width="260%" height="260%">
                 <feGaussianBlur stdDeviation="5" result="b" />
@@ -133,11 +134,11 @@ export function RegionalMap({ events }: { events: NetworkEvent[] }) {
               />
             ))}
 
-            <text x="34" y="120" fill="var(--steel)" fillOpacity="0.55" fontSize="10.5"
+            <text className="map-deco" x="34" y="120" fill="var(--steel)" fillOpacity="0.55" fontSize="10.5"
               fontFamily="var(--font-plex-mono)" letterSpacing="2" transform="rotate(-90 34 120)">
               OCÉAN ATLANTIQUE
             </text>
-            <text x={W - 18} y={H - 16} textAnchor="end" fill="var(--muted)" fillOpacity="0.5"
+            <text className="map-deco" x={W - 18} y={H - 16} textAnchor="end" fill="var(--muted)" fillOpacity="0.5"
               fontSize="10.5" fontFamily="var(--font-plex-mono)" letterSpacing="1.5">
               RÉGION SOUSS-MASSA
             </text>
@@ -172,7 +173,6 @@ export function RegionalMap({ events }: { events: NetworkEvent[] }) {
               const attacked = activeSite === id;
               const focused = focus === id;
               const color = attacked ? "var(--alert)" : hub ? "var(--signal)" : "var(--steel)";
-              const lab = LABEL[id];
               return (
                 <g
                   key={id}
@@ -191,19 +191,28 @@ export function RegionalMap({ events }: { events: NetworkEvent[] }) {
                   {focused && !attacked && (
                     <circle cx={c.x} cy={c.y} r="12" fill="none" stroke="var(--brand)" strokeOpacity="0.65" strokeWidth="1.4" />
                   )}
-                  <circle cx={c.x} cy={c.y} r={hub ? 7.5 : 6} fill={color} style={{ transition: "fill 0.3s" }} />
-                  <circle cx={c.x} cy={c.y} r={hub ? 3 : 2.4} fill="var(--panel)" />
-                  <text
-                    x={c.x + lab.dx} y={c.y + lab.dy} textAnchor={lab.anchor}
-                    fill="var(--text)" fontSize="12" fontWeight="600" fontFamily="var(--font-plex-sans)"
-                    style={{ paintOrder: "stroke", stroke: "var(--panel)", strokeWidth: 3 }}
-                  >
-                    {c.name}
-                  </text>
+                  <circle cx={c.x} cy={c.y} r={hub ? 8 : 6.5} fill={color} style={{ transition: "fill 0.3s" }} />
+                  <circle cx={c.x} cy={c.y} r={hub ? 3.2 : 2.6} fill="var(--panel)" />
                 </g>
               );
             })}
           </svg>
+
+          {/* City labels as an HTML overlay so they stay crisp at any map size */}
+          <div className="pointer-events-none absolute inset-0">
+            {(Object.keys(CITY) as PinId[]).map((id) => {
+              const c = CITY[id];
+              return (
+                <span
+                  key={id}
+                  className="absolute whitespace-nowrap rounded border border-border/60 bg-[color:var(--panel)]/85 px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-text shadow-sm backdrop-blur-[1px] sm:text-[11px]"
+                  style={{ left: `${(c.x / W) * 100}%`, top: `${(c.y / H) * 100}%`, transform: HTML_LABEL[id] }}
+                >
+                  {c.name}
+                </span>
+              );
+            })}
+          </div>
 
           <FloatingCard focus={focus} siteStats={siteStats} />
         </div>
@@ -255,7 +264,7 @@ function FloatingCard({ focus, siteStats }: { focus: PinId | null; siteStats: Si
   const stat = focus && focus !== "AREF" ? siteStats[focus as Site] : null;
 
   return (
-    <div className="pointer-events-none absolute bottom-3 left-3 w-[212px] max-w-[calc(100%-1.5rem)] rounded-xl border border-border bg-panel/95 p-3 shadow-[var(--shadow)] backdrop-blur">
+    <div className="pointer-events-none absolute bottom-3 left-3 hidden w-[212px] max-w-[calc(100%-1.5rem)] rounded-xl border border-border bg-panel/95 p-3 shadow-[var(--shadow)] backdrop-blur sm:block">
       <div className="flex items-center gap-2">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brand-ink)" aria-hidden>
           <circle cx="12" cy="10" r="3" strokeWidth="1.8" />

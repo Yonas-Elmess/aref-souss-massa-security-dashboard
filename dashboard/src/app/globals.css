@@ -181,6 +181,11 @@ body {
   background: color-mix(in srgb, var(--steel) 7%, transparent) !important;
 }
 
+/* Decorative map captions add clutter on small screens */
+@media (max-width: 639px) {
+  .map-deco { display: none; }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Print / PDF report view
    Forces the light palette (dark backgrounds waste ink and print

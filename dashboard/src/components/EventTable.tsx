@@ -135,11 +135,11 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
           <thead>
             <tr className="text-[10px] uppercase tracking-wider text-muted">
               <Th>Horodatage</Th>
-              <Th>Utilisateur</Th>
+              <Th className="hidden sm:table-cell">Utilisateur</Th>
               <Th>IP source</Th>
               <Th>Site</Th>
               <Th>Action</Th>
-              <Th className="text-right">Octets</Th>
+              <Th className="hidden text-right sm:table-cell">Octets</Th>
               <Th>Statut</Th>
               <Th className="text-center">Détection</Th>
             </tr>
@@ -160,7 +160,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
                   ].join(" ")}
                 >
                   <Td className="text-muted">{e.timestamp}</Td>
-                  <Td className="text-text">{e.user}</Td>
+                  <Td className="hidden text-text sm:table-cell">{e.user}</Td>
                   <Td className="text-muted">{e.source_ip}</Td>
                   <Td className="text-text">{e.site}</Td>
                   <Td>
@@ -168,7 +168,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
                       {ACTION_LABEL[e.action]}
                     </span>
                   </Td>
-                  <Td className="text-right tabular-nums text-text">
+                  <Td className="hidden text-right tabular-nums text-text sm:table-cell">
                     {e.bytes > 0 ? nf.format(e.bytes) : <span className="text-muted/40">—</span>}
                   </Td>
                   <Td>
