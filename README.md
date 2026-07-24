@@ -1,7 +1,7 @@
 # Sécurité réseau et intelligence artificielle dans l'école marocaine
 
 **Projet réalisé dans le cadre d'un stage à l'AREF Souss-Massa**
-**Auteur : Yonas El Messaoudi — Étudiant ingénieur, ISGA Rabat**
+**Auteur : Yonas**
 
 ---
 
