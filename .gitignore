@@ -24,7 +24,3 @@ desktop.ini
 .vscode/
 .idea/
 
-# Local tooling (not part of the project deliverable)
-.claude/
-AGENTS.md
-CLAUDE.md
