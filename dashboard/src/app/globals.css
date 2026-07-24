@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   AREF Network Security Monitor — dual theme
+   Light is the default; [data-theme="dark"] flips to the SOC cockpit.
+   The sidebar rail stays dark in both themes (like the reference).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* surfaces */
+  --bg: #ECEEE8;
+  --panel: #FFFFFF;
+  --panel-2: #F5F6F1;
+  --border: #E4E6DE;
+  --border-strong: #D6D9CE;
+
+  /* text */
+  --text: #14171C;
+  --muted: #6B7280;
+
+  /* brand — derived from the Moroccan emblem (gold), red & green support */
+  --brand: #C79A2C;          /* gold accent for fills / active nav */
+  --brand-ink: #8A6A12;      /* readable gold text on light surfaces */
+  --highlight: #FBE7A0;      /* marker highlight behind the title word */
+  --on-brand: #2A2205;       /* text on gold fills */
+
+  /* semantic data-viz */
+  --alert: #E5484D;
+  --signal: #1F9D57;
+  --steel: #3B82D6;
+  --amber: #D98A0B;
+
+  /* chart neutrals */
+  --grid: #E9EBE3;
+  --tick: #9098A4;
+
+  /* fixed-dark sidebar (both themes) */
+  --sidebar: #171A1F;
+  --sidebar-2: #22262D;
+  --sidebar-ink: #9CA3AD;
+  --sidebar-active-ink: #171A1F;
+
+  --shadow: 0 1px 2px rgba(20, 24, 29, 0.04), 0 10px 26px -14px rgba(20, 24, 29, 0.18);
+  --shadow-sm: 0 1px 2px rgba(20, 24, 29, 0.05);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0B0E14;
+  --panel: #12161F;
+  --panel-2: #0E121A;
+  --border: #232838;
+  --border-strong: #2C3346;
+
+  --text: #E4E7EC;
+  --muted: #8B94A7;
+
+  --brand: #E5A73D;
+  --brand-ink: #F0BE62;
+  --highlight: rgba(229, 167, 61, 0.22);
+  --on-brand: #14171C;
+
+  --alert: #E5484D;
+  --signal: #3DD68C;
+  --steel: #4C9FE5;
+  --amber: #E5A73D;
+
+  --grid: #232838;
+  --tick: #8B94A7;
+
+  --sidebar: #0E121A;
+  --sidebar-2: #1A1F2B;
+  --sidebar-ink: #8B94A7;
+  --sidebar-active-ink: #14171C;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-highlight: var(--highlight);
+  --color-on-brand: var(--on-brand);
+  --color-alert: var(--alert);
+  --color-signal: var(--signal);
+  --color-steel: var(--steel);
+  --color-amber: var(--amber);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-2: var(--sidebar-2);
+  --color-sidebar-ink: var(--sidebar-ink);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App canvas — clean, with a whisper of brand tint at the top */
+.app-bg {
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    ellipse 90% 60% at 50% -20%,
+    color-mix(in srgb, var(--brand) 10%, transparent),
+    transparent 65%
+  );
+}
+
+/* Soft card shadow token */
+.card-shadow {
+  box-shadow: var(--shadow);
+}
+
+/* Marker highlight behind a word (like the reference's lime swipe) */
+.mark {
+  background: var(--highlight);
+  border-radius: 6px;
+  padding: 0 0.32em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Live incident fade-in */
+@keyframes rise-sm {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-sm { animation: rise-sm 0.35s ease both; }
+
+/* ── Thin scrollbars ────────────────────────────────────────── */
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+.recharts-cartesian-axis-tick-value { font-family: var(--font-mono); }
+
+/* Table row hover that works in both themes */
+.row-hover:hover {
+  background: color-mix(in srgb, var(--steel) 7%, transparent) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Print / PDF report view
+   Forces the light palette (dark backgrounds waste ink and print
+   badly), drops the app chrome, and keeps panels whole across pages.
+   ═══════════════════════════════════════════════════════════════ */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  /* Always print light, whatever the on-screen theme is. */
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #fafaf8;
+    --border: #c9ccc4;
+    --border-strong: #9aa094;
+    --text: #111318;
+    --muted: #4a5058;
+    --brand: #9a7716;
+    --brand-ink: #6b520f;
+    --highlight: #f5e6b0;
+    --on-brand: #2a2205;
+    --alert: #c0272d;
+    --signal: #15774a;
+    --steel: #245ea8;
+    --amber: #a86a08;
+    --grid: #dcdfd8;
+    --tick: #4a5058;
+    --shadow: none;
+    --shadow-sm: none;
+  }
+
+  /* Keep chart fills / status colours instead of printing flat white. */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-bg {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  .card-shadow {
+    box-shadow: none !important;
+  }
+
+  /* Don't split a panel or a log row across two pages. */
+  section,
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* Repeat the log table header on every page. Sticky positioning has to be
+     dropped or the header floats over the rows on paper. */
+  thead {
+    display: table-header-group;
+  }
+  th {
+    position: static !important;
+  }
+
+  /* The log must not be trapped inside its horizontal scroller when printed. */
+  .thin-scroll {
+    overflow: visible !important;
+  }
+
+  /* Entrance animations must not leave content mid-transition on paper. */
+  .rise,
+  .rise-sm {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Local tooling (not part of the project deliverable)
+.claude/
+AGENTS.md
+CLAUDE.md
