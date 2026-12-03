@@ -46,10 +46,10 @@ export const ATTACK_META: Record<
   AttackType,
   { label: string; color: string; short: string }
 > = {
-  bruteforce: { label: "Force brute", color: "#E5484D", short: "BF" },
-  exfiltration: { label: "Exfiltration de données", color: "#E5A73D", short: "EXF" },
-  odd_hour: { label: "Accès à heure inhabituelle", color: "#4C9FE5", short: "HI" },
-  portscan: { label: "Balayage de ports", color: "#B06CE8", short: "SCAN" },
+  bruteforce: { label: "Force brute", color: "#F2506B", short: "BF" },
+  exfiltration: { label: "Exfiltration de données", color: "#F0A63A", short: "EXF" },
+  odd_hour: { label: "Accès à heure inhabituelle", color: "#5B8CFF", short: "HI" },
+  portscan: { label: "Balayage de ports", color: "#22D3EE", short: "SCAN" },
 };
 
 export const SITES: Site[] = ["Agadir", "Inezgane", "Taroudant"];

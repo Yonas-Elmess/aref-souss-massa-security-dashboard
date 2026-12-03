@@ -19,14 +19,14 @@ export function TooltipShell({
   footer?: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-panel/95 px-3 py-2.5 shadow-xl backdrop-blur">
+    <div className="tooltip-glass rounded-xl px-3 py-2.5">
       <p className="mb-1.5 font-mono text-[11px] font-medium text-text">{title}</p>
       <div className="space-y-1">
         {rows.map((r) => (
           <div key={r.label} className="flex items-center gap-2 font-mono text-[11px]">
             <span
-              className="h-2 w-2 shrink-0 rounded-[2px]"
-              style={{ background: r.color }}
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ background: r.color, boxShadow: `0 0 6px ${r.color}` }}
             />
             <span className="text-muted">{r.label}</span>
             <span className="ml-auto pl-4 font-medium text-text tabular-nums">
@@ -36,7 +36,7 @@ export function TooltipShell({
         ))}
       </div>
       {footer && (
-        <div className="mt-1.5 border-t border-border pt-1.5 font-mono text-[10px] text-muted">
+        <div className="mt-1.5 border-t border-white/10 pt-1.5 font-mono text-[10px] text-muted">
           {footer}
         </div>
       )}

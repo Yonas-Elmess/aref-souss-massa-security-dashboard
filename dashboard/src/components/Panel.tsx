@@ -20,14 +20,14 @@ export function Panel({
 }: PanelProps) {
   return (
     <section
-      className={`rise card-shadow rounded-2xl border border-border bg-panel ${className}`}
+      className={`rise card-shadow rounded-[20px] border border-border bg-panel ${className}`}
       style={style}
     >
       {(title || right) && (
-        <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-white/[0.06] px-5 py-4">
           <div>
             {title && (
-              <h2 className="text-[14px] font-semibold tracking-tight text-text">
+              <h2 className="text-[15px] font-semibold tracking-tight text-text">
                 {title}
               </h2>
             )}

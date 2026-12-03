@@ -62,8 +62,8 @@ function LegendDot({
   return (
     <span className="flex items-center gap-2">
       <span
-        className="h-2.5 w-2.5 rounded-[3px]"
-        style={{ background: color, opacity: faded ? 0.55 : 1 }}
+        className="h-2 w-2 rounded-full"
+        style={{ background: color, opacity: faded ? 0.7 : 1, boxShadow: `0 0 8px ${color}` }}
       />
       <span className="font-mono text-[11px] text-muted">{label}</span>
     </span>

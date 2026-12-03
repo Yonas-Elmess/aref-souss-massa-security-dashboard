@@ -216,6 +216,206 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   Premium surfaces (v2)
+   Cards are lit glass: an indigo gradient body, a light-catching
+   gradient rim (::before) and a soft top reflection (::after).
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="dark"] .card-shadow {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+  background-color: #0B0F2E;
+  background-image:
+    radial-gradient(120% 85% at 0% 0%, rgba(124, 108, 255, 0.22), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(91, 140, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, rgba(34, 38, 100, 0.55) 0%, rgba(11, 15, 46, 0.2) 65%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 30px 60px -32px rgba(0, 0, 0, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+/* Light-catching rim: bright at the top-left, fading around the card */
+[data-theme="dark"] .card-shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(200, 192, 255, 0.42) 0%,
+    rgba(124, 108, 255, 0.16) 22%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(124, 108, 255, 0.14) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Reflection: a diagonal sheen across the top of the glass */
+[data-theme="dark"] .card-shadow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 22%, transparent 34%),
+    radial-gradient(55% 40% at 30% 0%, rgba(160, 150, 255, 0.12), transparent 70%);
+}
+
+/* Light theme: crisp white cards with a lavender rim */
+[data-theme="light"] .card-shadow {
+  position: relative;
+  border-color: #E4E2F6 !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 2px rgba(18, 20, 43, 0.04),
+    0 16px 32px -20px rgba(60, 50, 160, 0.28);
+}
+
+/* Glowing icon orb (KPI cards, title shield) */
+.icon-orb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  color: #E2DEFF;
+  background: radial-gradient(circle at 32% 26%, rgba(205, 198, 255, 0.55), rgba(118, 102, 255, 0.32) 46%, rgba(36, 32, 112, 0.55) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -6px 12px rgba(16, 12, 70, 0.55),
+    0 0 0 1px rgba(170, 160, 255, 0.38),
+    0 6px 22px -4px rgba(124, 108, 255, 0.6);
+}
+[data-theme="light"] .icon-orb {
+  color: #4A39CF;
+  background: radial-gradient(circle at 32% 26%, #FFFFFF, #E9E5FF 55%, #D3CBFF 100%);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 0 0 1px rgba(106, 88, 245, 0.28),
+    0 6px 16px -6px rgba(106, 88, 245, 0.55);
+}
+
+/* Glass pill (facts next to big numbers) */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.22rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+[data-theme="light"] .glass-pill {
+  color: var(--brand-ink);
+  background: #F3F1FF;
+  box-shadow: 0 0 0 1px #E2DDFF;
+}
+
+/* Buttons: one glowing primary, glass secondaries, quiet info chips */
+.btn-primary {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #9083FF 0%, #6A58F5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(124, 108, 255, 0.65),
+    0 10px 28px -8px rgba(124, 108, 255, 0.75);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-glass {
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-glass:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(160, 150, 255, 0.35);
+}
+[data-theme="light"] .btn-glass {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px #E3E5F2, 0 1px 2px rgba(18, 20, 43, 0.05);
+}
+[data-theme="light"] .btn-glass:hover { box-shadow: 0 0 0 1px #C9C2FF, 0 1px 2px rgba(18, 20, 43, 0.05); }
+
+/* Gradient headline word */
+.text-grad {
+  background: linear-gradient(92deg, #D4CEFF 0%, #9A8CFF 45%, #6F9BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .text-grad {
+  background-image: linear-gradient(92deg, #6A58F5 0%, #4A39CF 50%, #3B6FD6 100%);
+}
+
+/* Big KPI numbers: white fading to lavender */
+.num-grad {
+  background: linear-gradient(180deg, #FFFFFF 30%, #B9B2F0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .num-grad {
+  background: none;
+  color: var(--text);
+}
+
+/* Hatched track for progress / risk bars */
+.track-hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    transparent 2px 6px
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+[data-theme="light"] .track-hatch {
+  background: repeating-linear-gradient(135deg, #E6E7F3 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1px #ECEDF6;
+}
+
+/* Sidebar: active item glows */
+.nav-active {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #8E80FF 0%, #6A58F5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(124, 108, 255, 0.6),
+    0 8px 22px -6px rgba(124, 108, 255, 0.8);
+}
+.sidebar-glass {
+  background:
+    radial-gradient(120% 40% at 50% 0%, rgba(124, 108, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #0A0D28 0%, #070A1F 100%);
+  box-shadow: inset -1px 0 0 rgba(160, 150, 255, 0.10);
+}
+
+/* Charts: glass tooltip + glows */
+.tooltip-glass {
+  background: rgba(13, 17, 48, 0.88);
+  box-shadow: 0 0 0 1px rgba(160, 150, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 40px -12px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+[data-theme="light"] .tooltip-glass {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px #E2DDFF, 0 16px 32px -12px rgba(60, 50, 160, 0.3);
+}
+[data-theme="dark"] .glow-alert path { filter: drop-shadow(0 0 6px rgba(242, 80, 107, 0.55)); }
+[data-theme="dark"] .glow-line .recharts-area-curve { filter: drop-shadow(0 0 6px rgba(124, 108, 255, 0.85)); }
+[data-theme="dark"] .glow-ring .recharts-pie-sector path { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.18)); }
+
+/* ═══════════════════════════════════════════════════════════════
    Print / PDF report view
    Forces the light palette (dark backgrounds waste ink and print
    badly), drops the app chrome, and keeps panels whole across pages.
@@ -275,9 +475,38 @@ body {
   }
 
   .card-shadow,
-  .btn-glow {
+  .btn-glow,
+  .btn-primary,
+  .btn-glass,
+  .icon-orb,
+  .glass-pill {
     box-shadow: none !important;
     background-image: none !important;
+  }
+  .card-shadow {
+    border-color: #c9ccc4 !important;
+    background-color: #ffffff !important;
+  }
+  .card-shadow::before,
+  .card-shadow::after {
+    display: none !important;
+  }
+  .icon-orb {
+    color: #3a2bb0 !important;
+    border: 1px solid #c9ccc4;
+  }
+  .glow-alert path,
+  .glow-line .recharts-area-curve,
+  .glow-ring .recharts-pie-sector path {
+    filter: none !important;
+  }
+  .tooltip-glass {
+    box-shadow: none !important;
+  }
+  .text-grad,
+  .num-grad {
+    background: none !important;
+    color: #111318 !important;
   }
 
   /* Don't split a panel or a log row across two pages. */

@@ -33,13 +33,17 @@ function CustomTooltip({ active, payload, steel }: TP & { steel: string }) {
 }
 
 export function HourOfDayChart({ data }: { data: HourPoint[] }) {
-  const c = useTheme().palette;
-  const STEEL = c.steel;
+  const { palette: c, theme } = useTheme();
+  const STEEL = c.brand;
+  const dark = theme === "dark";
   return (
     <div className="px-2 pb-3 pt-4">
       <div className="mb-1 flex items-center justify-end gap-4 px-3">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-4 rounded-[2px] bg-alert/25" />
+          <span
+            className="h-2.5 w-5 rounded-[3px]"
+            style={{ background: "repeating-linear-gradient(135deg, color-mix(in srgb, var(--alert) 55%, transparent) 0 2px, transparent 2px 5px)" }}
+          />
           <span className="font-mono text-[11px] text-muted">Heures inhabituelles (00h–05h)</span>
         </span>
       </div>
@@ -47,19 +51,28 @@ export function HourOfDayChart({ data }: { data: HourPoint[] }) {
         <AreaChart data={data} margin={{ top: 6, right: 14, left: -8, bottom: 4 }}>
           <defs>
             <linearGradient id="hourFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={STEEL} stopOpacity={0.35} />
+              <stop offset="0%" stopColor={STEEL} stopOpacity={dark ? 0.45 : 0.28} />
               <stop offset="100%" stopColor={STEEL} stopOpacity={0} />
             </linearGradient>
+            <linearGradient id="hourStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor={c.steel} />
+              <stop offset="55%" stopColor={STEEL} />
+              <stop offset="100%" stopColor={dark ? "#C4BBFF" : STEEL} />
+            </linearGradient>
+            <pattern id="oddHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill={c.alert} fillOpacity={0.05} />
+              <line x1="0" y1="0" x2="0" y2="6" stroke={c.alert} strokeOpacity={0.35} strokeWidth="1.5" />
+            </pattern>
           </defs>
-          <CartesianGrid vertical={false} stroke={c.grid} strokeDasharray="3 3" />
-          <ReferenceArea x1="00h" x2="04h" fill={c.alert} fillOpacity={0.07} />
+          <CartesianGrid vertical={false} stroke={c.grid} strokeDasharray="2 6" />
+          <ReferenceArea x1="00h" x2="04h" fill="url(#oddHatch)" fillOpacity={1} />
           <XAxis
             dataKey="label"
             tick={{ fill: c.tick, fontSize: 10, fontFamily: "var(--font-plex-mono)" }}
             tickLine={false}
-            axisLine={{ stroke: c.grid }}
-            interval="preserveStartEnd"
-            minTickGap={12}
+            axisLine={false}
+            interval={1}
+            tickMargin={8}
           />
           <YAxis
             tick={{ fill: c.tick, fontSize: 10, fontFamily: "var(--font-plex-mono)" }}
@@ -68,15 +81,16 @@ export function HourOfDayChart({ data }: { data: HourPoint[] }) {
             width={38}
             allowDecimals={false}
           />
-          <Tooltip content={<CustomTooltip steel={STEEL} />} cursor={{ stroke: c.steel, strokeDasharray: "3 3" }} />
+          <Tooltip content={<CustomTooltip steel={STEEL} />} cursor={{ stroke: STEEL, strokeOpacity: 0.5, strokeDasharray: "3 4" }} />
           <Area
             type="monotone"
             dataKey="events"
-            stroke={STEEL}
-            strokeWidth={2}
+            stroke="url(#hourStroke)"
+            strokeWidth={2.5}
             fill="url(#hourFill)"
             dot={false}
-            activeDot={{ r: 4, fill: STEEL, stroke: c.panel, strokeWidth: 2 }}
+            className="glow-line"
+            activeDot={{ r: 5, fill: "#FFFFFF", stroke: STEEL, strokeWidth: 3 }}
           />
         </AreaChart>
       </ResponsiveContainer>

@@ -74,9 +74,9 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="no-print sticky top-0 z-40 hidden h-screen w-[56px] shrink-0 flex-col items-center gap-1 bg-sidebar py-4 sm:flex sm:w-[68px]">
+    <aside className="no-print sticky top-0 z-40 hidden h-screen w-[56px] shrink-0 flex-col items-center gap-1 py-4 sm:flex sm:w-[68px] sidebar-glass">
       {/* Emblem badge */}
-      <div className="mb-3 grid h-11 w-11 place-items-center overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="mb-4 grid h-11 w-11 place-items-center overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.15),0_8px_24px_-6px_rgba(124,108,255,0.55)]">
         <Image src="/aref-emblem.png" alt="AREF" width={40} height={33} className="h-auto w-8 object-contain" priority />
       </div>
 
@@ -92,8 +92,8 @@ export function Sidebar() {
               className={[
                 "group relative grid h-11 w-11 place-items-center rounded-xl transition-colors",
                 on
-                  ? "bg-brand text-[color:var(--sidebar-active-ink)]"
-                  : "text-sidebar-ink hover:bg-sidebar-2 hover:text-white",
+                  ? "nav-active"
+                  : "text-sidebar-ink hover:bg-white/5 hover:text-white",
               ].join(" ")}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>

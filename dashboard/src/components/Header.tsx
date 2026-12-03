@@ -35,7 +35,7 @@ export function Header({ stats }: { stats: DashboardStats }) {
           </div>
           <div className="min-w-0">
             <h1 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[21px] font-bold leading-tight tracking-tight text-text sm:text-[26px] lg:text-[30px]">
-              Supervision <span className="mark text-[color:var(--brand-ink)]">Sécurité</span> Réseau
+              Supervision <span className="text-grad">Sécurité</span> Réseau
               <ShieldGlyph />
             </h1>
             <p className="mt-1 text-[12.5px] text-muted sm:text-[13px]">
@@ -46,7 +46,7 @@ export function Header({ stats }: { stats: DashboardStats }) {
 
         {/* Right cluster */}
         <div className="flex items-center gap-2.5">
-          <StatusPill />
+          <DataPill />
           {/* Theme toggle — only on mobile (it lives in the sidebar on ≥sm) */}
           <div className="sm:hidden">
             <IconButton label={theme === "dark" ? "Passer en clair" : "Passer en sombre"} onClick={toggle}>
@@ -75,7 +75,7 @@ export function Header({ stats }: { stats: DashboardStats }) {
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
         <button
           onClick={printReport}
-          className="flex items-center gap-2 rounded-xl border border-[color:var(--brand)] bg-[color:var(--highlight)] px-3.5 py-2 text-[13px] font-semibold text-[color:var(--brand-ink)] shadow-[var(--shadow-sm)] transition-opacity hover:opacity-85"
+          className="btn-primary flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
             <path d="M6 9V3h12v6M6 18H4v-6h16v6h-2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -87,7 +87,7 @@ export function Header({ stats }: { stats: DashboardStats }) {
         <a
           href="/network_events_full_analysis.csv"
           download="aref_analyse_reseau.csv"
-          className="flex items-center gap-2 rounded-xl border border-border bg-panel px-3.5 py-2 text-[13px] font-medium text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong"
+          className="btn-glass flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium"
         >
           <Ico><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></Ico>
           Exporter les données (CSV)
@@ -100,7 +100,7 @@ export function Header({ stats }: { stats: DashboardStats }) {
 
         <button
           onClick={() => scrollTo("table")}
-          className="flex items-center gap-2 rounded-xl border border-border bg-panel px-3.5 py-2 text-[13px] font-medium text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong"
+          className="btn-glass flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium"
         >
           <Ico><path d="M10.3 3.2 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.2a2 2 0 0 0-3.4 0Z" strokeWidth="1.7" strokeLinejoin="round" /><path d="M12 9v4M12 17v.5" strokeWidth="1.7" strokeLinecap="round" /></Ico>
           Voir les alertes
@@ -119,8 +119,8 @@ export function Header({ stats }: { stats: DashboardStats }) {
 
 function ShieldGlyph() {
   return (
-    <span className="grid h-7 w-7 place-items-center rounded-lg bg-[color:var(--highlight)]">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand-ink)" aria-hidden>
+    <span className="icon-orb h-8 w-8">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
         <path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.2 7.5-9.8v-6L12 2.5Z" strokeWidth="1.7" strokeLinejoin="round" />
         <path d="m8.6 12 2.2 2.2 4.6-4.6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -128,14 +128,15 @@ function ShieldGlyph() {
   );
 }
 
-function StatusPill() {
+/** Honest status: the dashboard runs on a simulated month of traffic. */
+function DataPill() {
   return (
-    <span className="flex items-center gap-2 rounded-xl border border-border bg-panel px-3 py-2 shadow-[var(--shadow-sm)]">
-      <span className="relative flex h-2 w-2">
-        <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-signal/60" />
-        <span className="pulse-dot relative inline-flex h-2 w-2 rounded-full bg-signal" />
-      </span>
-      <span className="hidden text-[12px] font-medium text-signal sm:inline">Supervision active</span>
+    <span
+      className="btn-glass flex items-center gap-2 rounded-xl px-3 py-2"
+      title="Aucune donnée réelle d’élèves, de personnel ou d’établissement n’est utilisée."
+    >
+      <span className="h-2 w-2 rounded-full bg-amber" style={{ boxShadow: "0 0 8px var(--amber)" }} />
+      <span className="hidden text-[12px] font-medium text-text sm:inline">Données simulées · mars 2026</span>
     </span>
   );
 }
@@ -154,7 +155,7 @@ function IconButton({
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-panel text-muted shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong hover:text-text"
+      className="btn-glass grid h-10 w-10 place-items-center rounded-xl text-muted hover:text-text"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
         {children}
@@ -173,7 +174,7 @@ function Ico({ children }: { children: React.ReactNode }) {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex items-center gap-2 rounded-xl border border-border bg-panel px-3.5 py-2 text-[13px] font-medium text-text shadow-[var(--shadow-sm)]">
+    <span className="flex items-center gap-2 rounded-xl px-2.5 py-2 text-[13px] font-medium text-muted">
       {children}
     </span>
   );
