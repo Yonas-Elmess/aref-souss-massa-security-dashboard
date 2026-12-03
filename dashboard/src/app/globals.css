@@ -205,9 +205,16 @@ body {
 
 .recharts-cartesian-axis-tick-value { font-family: var(--font-mono); }
 
-/* Table row hover that works in both themes */
+/* Table rows: violet hover; flagged rows get a glowing red edge */
 .row-hover:hover {
-  background: color-mix(in srgb, var(--steel) 7%, transparent) !important;
+  background: color-mix(in srgb, var(--brand) 9%, transparent) !important;
+}
+.row-flagged {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--alert) 14%, transparent), color-mix(in srgb, var(--alert) 3%, transparent) 60%);
+  box-shadow: inset 2px 0 0 var(--alert);
+}
+.row-flagged:hover {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--alert) 20%, transparent), color-mix(in srgb, var(--alert) 6%, transparent) 60%);
 }
 
 /* Decorative map captions add clutter on small screens */
@@ -415,6 +422,41 @@ body {
 [data-theme="dark"] .glow-line .recharts-area-curve { filter: drop-shadow(0 0 6px rgba(124, 108, 255, 0.85)); }
 [data-theme="dark"] .glow-ring .recharts-pie-sector path { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.18)); }
 
+/* Inset glass (boxes inside a card) and form fields */
+.glass-inset {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(160, 150, 255, 0.10);
+}
+[data-theme="light"] .glass-inset {
+  background: #F8F7FF;
+  box-shadow: 0 0 0 1px #E7E4FA;
+}
+.field {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(160, 150, 255, 0.14);
+  transition: box-shadow 0.15s ease;
+}
+.field:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(160, 150, 255, 0.3); }
+.field:focus { outline: none; box-shadow: 0 0 0 1px var(--brand), 0 0 0 4px rgba(124, 108, 255, 0.2); }
+[data-theme="light"] .field { background: #FFFFFF; box-shadow: 0 0 0 1px #E3E5F2; }
+[data-theme="light"] .field:hover { box-shadow: 0 0 0 1px #C9C2FF; }
+[data-theme="light"] .field:focus { box-shadow: 0 0 0 1px var(--brand), 0 0 0 4px rgba(106, 88, 245, 0.15); }
+.field option { background: var(--panel); color: var(--text); }
+
+/* Map */
+[data-theme="dark"] .map-coast { filter: drop-shadow(0 0 6px rgba(124, 108, 255, 0.55)); }
+.map-label {
+  color: var(--text);
+  background: rgba(12, 15, 46, 0.78);
+  box-shadow: 0 0 0 1px rgba(160, 150, 255, 0.28), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+[data-theme="light"] .map-label {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px #E2DDFF, 0 4px 12px -6px rgba(60, 50, 160, 0.35);
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Print / PDF report view
    Forces the light palette (dark backgrounds waste ink and print
@@ -500,8 +542,18 @@ body {
   .glow-ring .recharts-pie-sector path {
     filter: none !important;
   }
-  .tooltip-glass {
+  .tooltip-glass,
+  .glass-inset,
+  .field,
+  .map-label {
     box-shadow: none !important;
+    background-image: none !important;
+  }
+  .glass-inset {
+    border: 1px solid #c9ccc4;
+  }
+  .map-coast {
+    filter: none !important;
   }
   .text-grad,
   .num-grad {

@@ -72,7 +72,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
       </div>
 
       {/* ── Filter bar ─────────────────────────────────────── */}
-      <div className="no-print flex flex-wrap items-center gap-2.5 border-b border-border px-4 py-3">
+      <div className="no-print flex flex-wrap items-center gap-2.5 border-b border-[color:var(--grid)] px-5 py-3.5">
         <Toggle
           active={onlyFlagged}
           onClick={() => {
@@ -112,7 +112,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
         <div className="relative ml-auto">
           <svg
             className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2"
-            width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B94A7" aria-hidden
+            width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" aria-hidden
           >
             <circle cx="11" cy="11" r="7" strokeWidth="1.8" />
             <path d="m20 20-3.2-3.2" strokeWidth="1.8" strokeLinecap="round" />
@@ -124,7 +124,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
               resetPage();
             }}
             placeholder="Utilisateur ou IP…"
-            className="w-48 rounded-md border border-border bg-panel py-1.5 pl-8 pr-2.5 font-mono text-xs text-text placeholder:text-muted/60 focus:border-steel focus:outline-none"
+            className="field w-52 rounded-lg py-2 pl-8 pr-2.5 font-mono text-xs placeholder:text-muted/60"
           />
         </div>
       </div>
@@ -151,12 +151,8 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
                 <tr
                   key={`${e.timestamp}-${e.source_ip}-${i}`}
                   className={[
-                    "border-l-2 transition-colors",
-                    flagged
-                      ? "border-l-alert bg-alert/[0.07] hover:bg-alert/[0.12]"
-                      : i % 2 === 0
-                        ? "row-hover border-l-transparent bg-transparent"
-                        : "row-hover border-l-transparent bg-[color:var(--panel-2)]",
+                    "border-b border-[color:var(--grid)] transition-colors",
+                    flagged ? "row-flagged" : "row-hover",
                   ].join(" ")}
                 >
                   <Td className="text-muted">{e.timestamp}</Td>
@@ -176,8 +172,8 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
                   </Td>
                   <Td>
                     <div className="flex items-center justify-center gap-1.5">
-                      <DetPill on={e.flaggedByRules} label="Règles" color="#3DD68C" />
-                      <DetPill on={e.flaggedByMl} label="IA" color="#E5A73D" />
+                      <DetPill on={e.flaggedByRules} label="Règles" color="var(--signal)" />
+                      <DetPill on={e.flaggedByMl} label="IA" color="var(--amber)" />
                     </div>
                   </Td>
                 </tr>
@@ -196,7 +192,7 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
 
       {/* ── Pagination ─────────────────────────────────────── */}
       {filtered.length > 0 && (
-        <div className="no-print flex items-center justify-between border-t border-border px-4 py-3">
+        <div className="no-print flex items-center justify-between border-t border-[color:var(--grid)] px-5 py-3.5">
           <span className="font-mono text-[11px] text-muted">
             {safePage * PAGE_SIZE + 1}–{Math.min((safePage + 1) * PAGE_SIZE, filtered.length)} sur{" "}
             {nf.format(filtered.length)}
@@ -222,27 +218,22 @@ export function EventTable({ events }: { events: NetworkEvent[] }) {
 
 function Th({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <th className={`sticky top-0 z-10 whitespace-nowrap border-b border-border bg-panel px-4 py-2.5 font-medium ${className}`}>
+    <th className={`sticky top-0 z-10 whitespace-nowrap border-b border-[color:var(--grid)] bg-[color:var(--panel)] px-4 py-3 font-medium tracking-[0.08em] ${className}`}>
       {children}
     </th>
   );
 }
 
 function Td({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <td className={`whitespace-nowrap px-4 py-2 ${className}`}>{children}</td>;
+  return <td className={`whitespace-nowrap px-4 py-2.5 ${className}`}>{children}</td>;
 }
 
 function StatusPill({ status }: { status: "success" | "failed" }) {
   const ok = status === "success";
+  const color = ok ? "var(--signal)" : "var(--alert)";
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-[10px]"
-      style={{
-        background: ok ? "rgba(61,214,140,0.1)" : "rgba(229,72,77,0.12)",
-        color: ok ? "#3DD68C" : "#E5484D",
-      }}
-    >
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: "currentColor" }} />
+    <span className="inline-flex items-center gap-1.5 text-[11px]" style={{ color: ok ? "var(--muted)" : "var(--alert)" }}>
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: color, boxShadow: `0 0 6px ${color}` }} />
       {ok ? "succès" : "échec"}
     </span>
   );
@@ -252,11 +243,15 @@ function DetPill({ on, label, color }: { on: boolean; label: string; color: stri
   return (
     <span
       title={on ? `Signalé par : ${label}` : `Non signalé par : ${label}`}
-      className="inline-flex min-w-[42px] justify-center rounded px-1.5 py-0.5 text-[10px] font-medium"
+      className="inline-flex min-w-[46px] justify-center rounded-full px-2 py-0.5 text-[10px] font-medium"
       style={
         on
-          ? { background: `${color}1f`, color, border: `1px solid ${color}55` }
-          : { background: "transparent", color: "var(--muted)", border: "1px solid var(--border)", opacity: 0.6 }
+          ? {
+              color,
+              background: `color-mix(in srgb, ${color} 14%, transparent)`,
+              boxShadow: `0 0 0 1px color-mix(in srgb, ${color} 45%, transparent), 0 0 10px -2px color-mix(in srgb, ${color} 55%, transparent)`,
+            }
+          : { color: "var(--muted)", boxShadow: "0 0 0 1px color-mix(in srgb, var(--muted) 22%, transparent)", opacity: 0.55 }
       }
     >
       {label}
@@ -277,21 +272,19 @@ function Toggle({
     <button
       onClick={onClick}
       className={[
-        "flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors",
-        active
-          ? "border-alert/50 bg-alert/10 text-alert"
-          : "border-border bg-panel text-muted hover:text-text",
+        "flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs transition-colors",
+        active ? "field text-alert" : "field text-muted hover:text-text",
       ].join(" ")}
     >
       <span
         className={[
           "relative h-3.5 w-6 rounded-full transition-colors",
-          active ? "bg-alert" : "bg-border",
+          active ? "bg-alert shadow-[0_0_10px_var(--alert)]" : "bg-[color:var(--border-strong)]",
         ].join(" ")}
       >
         <span
           className={[
-            "absolute top-0.5 h-2.5 w-2.5 rounded-full bg-bg transition-all",
+            "absolute top-0.5 h-2.5 w-2.5 rounded-full bg-white transition-all",
             active ? "left-[13px]" : "left-0.5",
           ].join(" ")}
         />
@@ -315,7 +308,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none rounded-md border border-border bg-panel py-1.5 pl-2.5 pr-8 font-mono text-xs text-text focus:border-steel focus:outline-none"
+        className="field appearance-none rounded-lg py-2 pl-3 pr-8 font-mono text-xs"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value} className="bg-panel">
@@ -325,7 +318,7 @@ function Select({
       </select>
       <svg
         className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
-        width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8B94A7" aria-hidden
+        width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" aria-hidden
       >
         <path d="m6 9 6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -346,7 +339,7 @@ function PageBtn({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="rounded-md border border-border bg-panel px-2.5 py-1 font-mono text-[11px] text-muted transition-colors hover:text-text disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-muted"
+      className="btn-glass rounded-lg px-3 py-1.5 font-mono text-[11px] text-muted hover:text-text disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-muted"
     >
       {children}
     </button>
@@ -357,8 +350,8 @@ function BadgeLegend() {
   return (
     <div className="hidden items-center gap-3 sm:flex">
       <span className="font-mono text-[10px] text-muted/70">Signalé par :</span>
-      <DetPill on label="Règles" color="#3DD68C" />
-      <DetPill on label="IA" color="#E5A73D" />
+      <DetPill on label="Règles" color="var(--signal)" />
+      <DetPill on label="IA" color="var(--amber)" />
     </div>
   );
 }
