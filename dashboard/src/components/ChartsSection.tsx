@@ -14,7 +14,7 @@ export function ChartsSection({ stats }: { stats: DashboardStats }) {
         subtitle="Événements normaux vs. signalés · 30 jours"
         right={
           <div className="flex items-center gap-4">
-            <LegendDot color="var(--signal)" label="Normaux" faded />
+            <LegendDot color="var(--brand)" label="Normaux" faded />
             <LegendDot color="var(--alert)" label="Signalés" />
           </div>
         }

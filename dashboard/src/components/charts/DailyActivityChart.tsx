@@ -35,7 +35,8 @@ function CustomTooltip({ active, payload, normal, flagged }: TP & { normal: stri
 
 export function DailyActivityChart({ data }: { data: DailyPoint[] }) {
   const { palette: c, theme } = useTheme();
-  const NORMAL = c.signal;
+  // Normal traffic recedes into the violet palette; only attacks stand out.
+  const NORMAL = c.brand;
   const FLAGGED = c.alert;
   const dark = theme === "dark";
   return (
@@ -44,8 +45,8 @@ export function DailyActivityChart({ data }: { data: DailyPoint[] }) {
         <BarChart data={data} margin={{ top: 4, right: 16, left: -8, bottom: 0 }} barCategoryGap="28%">
           <defs>
             <linearGradient id="dailyNormal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={NORMAL} stopOpacity={dark ? 0.75 : 0.85} />
-              <stop offset="100%" stopColor={NORMAL} stopOpacity={dark ? 0.12 : 0.3} />
+              <stop offset="0%" stopColor={dark ? "#9A8CFF" : NORMAL} stopOpacity={dark ? 0.7 : 0.55} />
+              <stop offset="100%" stopColor={NORMAL} stopOpacity={dark ? 0.1 : 0.12} />
             </linearGradient>
             <linearGradient id="dailyFlagged" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={FLAGGED} stopOpacity={1} />
