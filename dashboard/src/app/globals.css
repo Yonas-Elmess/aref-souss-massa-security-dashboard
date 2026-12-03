@@ -1,83 +1,86 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════
-   AREF Network Security Monitor — dual theme
-   Light is the default; [data-theme="dark"] flips to the SOC cockpit.
-   The sidebar rail stays dark in both themes (like the reference).
+   v2 restyle — "night SOC" palette (indigo / violet)
+   Dark is the default; [data-theme="light"] is the cool daylight variant.
+   Semantic rule kept: red = attacks, green = normal traffic only.
    ═══════════════════════════════════════════════════════════════ */
 
-:root {
-  /* surfaces */
-  --bg: #ECEEE8;
-  --panel: #FFFFFF;
-  --panel-2: #F5F6F1;
-  --border: #E4E6DE;
-  --border-strong: #D6D9CE;
+:root,
+[data-theme="dark"] {
+  /* surfaces — deep navy canvas, indigo panels */
+  --bg: #070A1F;
+  --panel: #0E1231;
+  --panel-2: #0A0E28;
+  --border: #1D2252;
+  --border-strong: #2A3070;
 
   /* text */
-  --text: #14171C;
-  --muted: #6B7280;
+  --text: #E7E9F7;
+  --muted: #8A90B8;
 
-  /* brand — derived from the Moroccan emblem (gold), red & green support */
-  --brand: #C79A2C;          /* gold accent for fills / active nav */
-  --brand-ink: #8A6A12;      /* readable gold text on light surfaces */
-  --highlight: #FBE7A0;      /* marker highlight behind the title word */
-  --on-brand: #2A2205;       /* text on gold fills */
+  /* brand — violet accent */
+  --brand: #7C6CFF;
+  --brand-ink: #B1A8FF;
+  --highlight: rgba(124, 108, 255, 0.18);
+  --on-brand: #FFFFFF;
 
   /* semantic data-viz */
-  --alert: #E5484D;
-  --signal: #1F9D57;
-  --steel: #3B82D6;
-  --amber: #D98A0B;
+  --alert: #F2506B;
+  --signal: #3DD68C;
+  --steel: #5B8CFF;
+  --amber: #F0A63A;
 
   /* chart neutrals */
-  --grid: #E9EBE3;
-  --tick: #9098A4;
+  --grid: #1A1F48;
+  --tick: #7F86AD;
 
-  /* fixed-dark sidebar (both themes) */
-  --sidebar: #171A1F;
-  --sidebar-2: #22262D;
-  --sidebar-ink: #9CA3AD;
-  --sidebar-active-ink: #171A1F;
+  /* sidebar rail (dark in both themes) */
+  --sidebar: #080B22;
+  --sidebar-2: #151A44;
+  --sidebar-ink: #7F86AD;
+  --sidebar-active-ink: #FFFFFF;
 
-  --shadow: 0 1px 2px rgba(20, 24, 29, 0.04), 0 10px 26px -14px rgba(20, 24, 29, 0.18);
-  --shadow-sm: 0 1px 2px rgba(20, 24, 29, 0.05);
-
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --bg: #0B0E14;
-  --panel: #12161F;
-  --panel-2: #0E121A;
-  --border: #232838;
-  --border-strong: #2C3346;
-
-  --text: #E4E7EC;
-  --muted: #8B94A7;
-
-  --brand: #E5A73D;
-  --brand-ink: #F0BE62;
-  --highlight: rgba(229, 167, 61, 0.22);
-  --on-brand: #14171C;
-
-  --alert: #E5484D;
-  --signal: #3DD68C;
-  --steel: #4C9FE5;
-  --amber: #E5A73D;
-
-  --grid: #232838;
-  --tick: #8B94A7;
-
-  --sidebar: #0E121A;
-  --sidebar-2: #1A1F2B;
-  --sidebar-ink: #8B94A7;
-  --sidebar-active-ink: #14171C;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --glow: 0 0 0 1px rgba(124, 108, 255, 0.55), 0 8px 28px -6px rgba(124, 108, 255, 0.55);
 
   color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #F2F3FA;
+  --panel: #FFFFFF;
+  --panel-2: #F7F7FD;
+  --border: #E3E5F2;
+  --border-strong: #D2D5EA;
+
+  --text: #12142B;
+  --muted: #61668A;
+
+  --brand: #6A58F5;
+  --brand-ink: #4A39CF;
+  --highlight: #ECE9FF;
+  --on-brand: #FFFFFF;
+
+  --alert: #E5484D;
+  --signal: #1F9D57;
+  --steel: #3B6FD6;
+  --amber: #D98A0B;
+
+  --grid: #ECEDF6;
+  --tick: #8C91AE;
+
+  --sidebar: #0B0E2A;
+  --sidebar-2: #1A1F4A;
+  --sidebar-ink: #8A90B8;
+  --sidebar-active-ink: #FFFFFF;
+
+  --shadow: 0 1px 2px rgba(18, 20, 43, 0.04), 0 12px 28px -16px rgba(40, 36, 110, 0.22);
+  --shadow-sm: 0 1px 2px rgba(18, 20, 43, 0.05);
+  --glow: 0 0 0 1px rgba(106, 88, 245, 0.45), 0 8px 22px -8px rgba(106, 88, 245, 0.45);
+
+  color-scheme: light;
 }
 
 @theme inline {
@@ -115,19 +118,45 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* App canvas — clean, with a whisper of brand tint at the top */
+/* App canvas — night sky: two soft glows + a faint star field (dark),
+   a single cool wash (light). Fixed so it doesn't scroll with content. */
 .app-bg {
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 55% 40% at 22% -8%, rgba(124, 108, 255, 0.30), transparent 62%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(91, 140, 255, 0.14), transparent 60%),
+    radial-gradient(1px 1px at 37px 61px, rgba(255, 255, 255, 0.32), transparent 1.5px),
+    radial-gradient(1px 1px at 151px 23px, rgba(255, 255, 255, 0.22), transparent 1.5px),
+    radial-gradient(1px 1px at 233px 179px, rgba(180, 170, 255, 0.28), transparent 1.5px),
+    radial-gradient(1px 1px at 89px 207px, rgba(255, 255, 255, 0.16), transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 280px 260px, 280px 260px, 280px 260px, 280px 260px;
+  background-attachment: fixed;
+}
+[data-theme="light"] .app-bg {
   background-image: radial-gradient(
-    ellipse 90% 60% at 50% -20%,
-    color-mix(in srgb, var(--brand) 10%, transparent),
+    ellipse 70% 45% at 30% -15%,
+    rgba(106, 88, 245, 0.10),
     transparent 65%
   );
+  background-size: auto;
 }
 
 /* Soft card shadow token */
 .card-shadow {
   box-shadow: var(--shadow);
+  background-image: linear-gradient(
+    180deg,
+    rgba(139, 128, 255, 0.07) 0%,
+    rgba(139, 128, 255, 0) 42%
+  );
+}
+[data-theme="light"] .card-shadow {
+  background-image: none;
+}
+
+/* Glowing primary action (one per screen) */
+.btn-glow {
+  box-shadow: var(--glow);
 }
 
 /* Marker highlight behind a word (like the reference's lime swipe) */
@@ -199,7 +228,8 @@ body {
 @media print {
   /* Always print light, whatever the on-screen theme is. */
   :root,
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="light"] {
     --bg: #ffffff;
     --panel: #ffffff;
     --panel-2: #fafaf8;
@@ -207,10 +237,10 @@ body {
     --border-strong: #9aa094;
     --text: #111318;
     --muted: #4a5058;
-    --brand: #9a7716;
-    --brand-ink: #6b520f;
-    --highlight: #f5e6b0;
-    --on-brand: #2a2205;
+    --brand: #4a39cf;
+    --brand-ink: #3a2bb0;
+    --highlight: #ece9ff;
+    --on-brand: #ffffff;
     --alert: #c0272d;
     --signal: #15774a;
     --steel: #245ea8;
@@ -244,8 +274,10 @@ body {
     display: none !important;
   }
 
-  .card-shadow {
+  .card-shadow,
+  .btn-glow {
     box-shadow: none !important;
+    background-image: none !important;
   }
 
   /* Don't split a panel or a log row across two pages. */

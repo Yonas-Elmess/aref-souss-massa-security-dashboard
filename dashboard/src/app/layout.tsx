@@ -27,13 +27,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Ships light by default; ThemeProvider restores a saved dark preference on
-  // mount. suppressHydrationWarning covers the attribute being swapped client-
+  // Ships dark by default (SOC convention); ThemeProvider restores a saved
+  // light preference on mount. suppressHydrationWarning covers the attribute being swapped client-
   // side (and any browser extension that mutates <html> before hydration).
   return (
     <html
       lang="fr"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >

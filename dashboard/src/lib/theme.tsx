@@ -23,32 +23,32 @@ export interface ChartPalette {
 
 export const CHART: Record<Theme, ChartPalette> = {
   light: {
-    grid: "#E9EBE3",
-    tick: "#9098A4",
+    grid: "#ECEDF6",
+    tick: "#8C91AE",
     panel: "#FFFFFF",
-    bg: "#ECEEE8",
-    text: "#14171C",
-    muted: "#6B7280",
-    border: "#E4E6DE",
+    bg: "#F2F3FA",
+    text: "#12142B",
+    muted: "#61668A",
+    border: "#E3E5F2",
     alert: "#E5484D",
     signal: "#1F9D57",
-    steel: "#3B82D6",
+    steel: "#3B6FD6",
     amber: "#D98A0B",
-    brand: "#C79A2C",
+    brand: "#6A58F5",
   },
   dark: {
-    grid: "#232838",
-    tick: "#8B94A7",
-    panel: "#12161F",
-    bg: "#0B0E14",
-    text: "#E4E7EC",
-    muted: "#8B94A7",
-    border: "#232838",
-    alert: "#E5484D",
+    grid: "#1A1F48",
+    tick: "#7F86AD",
+    panel: "#0E1231",
+    bg: "#070A1F",
+    text: "#E7E9F7",
+    muted: "#8A90B8",
+    border: "#1D2252",
+    alert: "#F2506B",
     signal: "#3DD68C",
-    steel: "#4C9FE5",
-    amber: "#E5A73D",
-    brand: "#E5A73D",
+    steel: "#5B8CFF",
+    amber: "#F0A63A",
+    brand: "#7C6CFF",
   },
 };
 
@@ -59,17 +59,17 @@ interface ThemeCtx {
 }
 
 const Ctx = createContext<ThemeCtx>({
-  theme: "light",
+  theme: "dark",
   toggle: () => {},
-  palette: CHART.light,
+  palette: CHART.dark,
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   // Restore the saved preference on mount and apply it to <html>.
   useEffect(() => {
-    let saved: Theme = "light";
+    let saved: Theme = "dark";
     try {
       const ls = localStorage.getItem("aref-theme");
       if (ls === "dark" || ls === "light") saved = ls;
